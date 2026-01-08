@@ -53,10 +53,46 @@ public class PrescriptionPanel extends JPanel {
     
     private void createButtonPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        
+        JButton addBtn = new JButton("Add Prescription");
+        addBtn.addActionListener(e -> addPrescription());
+        buttonPanel.add(addBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
+        
         add(buttonPanel, BorderLayout.SOUTH);
+    }
+    
+    /**
+     * Add new prescription
+     */
+    private void addPrescription() {
+        String prescriptionId = controller.generateNextPrescriptionId();
+        PrescriptionDialog dialog = new PrescriptionDialog(
+            (Frame) SwingUtilities.getWindowAncestor(this),
+            prescriptionId,
+            patientController,
+            clinicianController
+        );
+        dialog.setVisible(true);
+        
+        Prescription prescription = dialog.getPrescription();
+        if (prescription != null) {
+            if (controller.addPrescription(prescription)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Prescription added successfully!\nOutput file generated in output/ directory",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, 
+                    "Error adding prescription!", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
     
     private void refreshTable() {

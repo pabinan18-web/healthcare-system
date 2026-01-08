@@ -54,10 +54,48 @@ public class ReferralPanel extends JPanel {
     
     private void createButtonPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        
+        JButton addBtn = new JButton("Add Referral");
+        addBtn.addActionListener(e -> addReferral());
+        buttonPanel.add(addBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
+        
         add(buttonPanel, BorderLayout.SOUTH);
+    }
+    
+    /**
+     * Add new referral using Singleton pattern
+     */
+    private void addReferral() {
+        String referralId = controller.generateNextReferralId();
+        ReferralDialog dialog = new ReferralDialog(
+            (Frame) SwingUtilities.getWindowAncestor(this),
+            referralId,
+            patientController,
+            clinicianController
+        );
+        dialog.setVisible(true);
+        
+        Referral referral = dialog.getReferral();
+        if (referral != null) {
+            if (controller.addReferral(referral)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Referral added successfully!\n" +
+                    "Output file generated in output/ directory\n" +
+                    "Processed through ReferralManager Singleton",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, 
+                    "Error adding referral!", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
     
     private void refreshTable() {
