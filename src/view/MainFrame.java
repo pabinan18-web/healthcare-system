@@ -196,29 +196,33 @@ public class MainFrame extends JFrame {
      * Create styled home button
      */
     private JButton createHomeButton(String title, String description) {
-        JButton button = new JButton("<html><center><div style='margin:10px'><b style='font-size:18px'>" + 
-                                     title + "</b><br><br><span style='font-size:12px'>" + 
-                                     description + "</span></div></center></html>");
-        button.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        button.setBackground(new Color(52, 152, 219));
-        button.setForeground(Color.WHITE);
+        String buttonText = "<html><div style='text-align:center;'>" +
+                "<div style='font-size:18px; font-weight:bold; color:#1F3A60;'>" + title + "</div>" +
+                "<div style='margin-top:8px; font-size:12px; color:#2C4C7E;'>" + description + "</div>" +
+                "</div></html>";
+        JButton button = new JButton(buttonText);
+        button.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        button.setBackground(new Color(228, 240, 255));
+        button.setForeground(new Color(33, 45, 68));
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(41, 128, 185), 3),
+            BorderFactory.createLineBorder(new Color(41, 128, 185), 2),
             BorderFactory.createEmptyBorder(25, 25, 25, 25)
         ));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        
+        button.setContentAreaFilled(true);
+        button.setOpaque(true);
+
         // Hover effect
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(41, 128, 185));
+                button.setBackground(new Color(208, 228, 255));
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(52, 152, 219));
+                button.setBackground(new Color(228, 240, 255));
             }
         });
-        
+
         return button;
     }
     
