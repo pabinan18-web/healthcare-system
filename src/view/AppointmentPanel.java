@@ -53,10 +53,46 @@ public class AppointmentPanel extends JPanel {
     
     private void createButtonPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        
+        JButton addBtn = new JButton("Add Appointment");
+        addBtn.addActionListener(e -> addAppointment());
+        buttonPanel.add(addBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
+        
         add(buttonPanel, BorderLayout.SOUTH);
+    }
+    
+    /**
+     * Add new appointment
+     */
+    private void addAppointment() {
+        String appointmentId = controller.generateNextAppointmentId();
+        AppointmentDialog dialog = new AppointmentDialog(
+            (Frame) SwingUtilities.getWindowAncestor(this),
+            appointmentId,
+            patientController,
+            clinicianController
+        );
+        dialog.setVisible(true);
+        
+        Appointment appointment = dialog.getAppointment();
+        if (appointment != null) {
+            if (controller.addAppointment(appointment)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Appointment scheduled successfully!",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, 
+                    "Error adding appointment!", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
     
     private void refreshTable() {
