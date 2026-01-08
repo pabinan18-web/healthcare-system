@@ -59,6 +59,14 @@ public class ReferralPanel extends JPanel {
         addBtn.addActionListener(e -> addReferral());
         buttonPanel.add(addBtn);
         
+        JButton editBtn = new JButton("Edit Status");
+        editBtn.addActionListener(e -> editReferral());
+        buttonPanel.add(editBtn);
+        
+        JButton deleteBtn = new JButton("Delete Referral");
+        deleteBtn.addActionListener(e -> deleteReferral());
+        buttonPanel.add(deleteBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
@@ -114,6 +122,63 @@ public class ReferralPanel extends JPanel {
                 ref.getReferralDate()
             };
             tableModel.addRow(row);
+        }
+    }
+    
+    private void editReferral() {
+        int selectedRow = referralTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a referral to edit!");
+            return;
+        }
+        
+        String referralId = (String) tableModel.getValueAt(selectedRow, 0);
+        Referral referral = controller.getReferralById(referralId);
+        
+        String[] options = {"New", "Pending", "In Progress", "Completed"};
+        String newStatus = (String) JOptionPane.showInputDialog(this, 
+            "Update referral status:", 
+            "Edit Referral", 
+            JOptionPane.QUESTION_MESSAGE, 
+            null, 
+            options, 
+            referral.getStatus());
+        
+        if (newStatus != null) {
+            referral.setStatus(newStatus);
+            referral.setLastUpdated(java.time.LocalDate.now());
+            if (controller.updateReferral(referral)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Referral status updated successfully via Singleton ReferralManager!",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error updating referral!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
+    private void deleteReferral() {
+        int selectedRow = referralTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a referral to delete!");
+            return;
+        }
+        
+        int confirm = JOptionPane.showConfirmDialog(this, 
+            "Are you sure you want to delete this referral?", 
+            "Confirm Delete", 
+            JOptionPane.YES_NO_OPTION);
+        
+        if (confirm == JOptionPane.YES_OPTION) {
+            String referralId = (String) tableModel.getValueAt(selectedRow, 0);
+            if (controller.deleteReferral(referralId)) {
+                JOptionPane.showMessageDialog(this, "Referral deleted successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error deleting referral!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 }

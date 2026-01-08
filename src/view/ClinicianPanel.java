@@ -58,11 +58,86 @@ public class ClinicianPanel extends JPanel {
     
     private void createButtonPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        
+        JButton addBtn = new JButton("Add Clinician");
+        addBtn.addActionListener(e -> addClinician());
+        buttonPanel.add(addBtn);
+        
+        JButton editBtn = new JButton("Edit Clinician");
+        editBtn.addActionListener(e -> editClinician());
+        buttonPanel.add(editBtn);
+        
+        JButton deleteBtn = new JButton("Delete Clinician");
+        deleteBtn.addActionListener(e -> deleteClinician());
+        buttonPanel.add(deleteBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
         
         add(buttonPanel, BorderLayout.SOUTH);
+    }
+    
+    private void addClinician() {
+        ClinicianDialog dialog = new ClinicianDialog((Frame) SwingUtilities.getWindowAncestor(this), "Add Clinician", null);
+        dialog.setVisible(true);
+        
+        Clinician clinician = dialog.getClinician();
+        if (clinician != null) {
+            if (controller.addClinician(clinician)) {
+                JOptionPane.showMessageDialog(this, "Clinician added successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error adding clinician!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
+    private void editClinician() {
+        int selectedRow = clinicianTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a clinician to edit!");
+            return;
+        }
+        
+        String clinicianId = (String) tableModel.getValueAt(selectedRow, 0);
+        Clinician clinician = controller.getClinicianById(clinicianId);
+        
+        ClinicianDialog dialog = new ClinicianDialog((Frame) SwingUtilities.getWindowAncestor(this), "Edit Clinician", clinician);
+        dialog.setVisible(true);
+        
+        Clinician updatedClinician = dialog.getClinician();
+        if (updatedClinician != null) {
+            if (controller.updateClinician(updatedClinician)) {
+                JOptionPane.showMessageDialog(this, "Clinician updated successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error updating clinician!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
+    private void deleteClinician() {
+        int selectedRow = clinicianTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a clinician to delete!");
+            return;
+        }
+        
+        int confirm = JOptionPane.showConfirmDialog(this, 
+            "Are you sure you want to delete this clinician?", 
+            "Confirm Delete", 
+            JOptionPane.YES_NO_OPTION);
+        
+        if (confirm == JOptionPane.YES_OPTION) {
+            String clinicianId = (String) tableModel.getValueAt(selectedRow, 0);
+            if (controller.deleteClinician(clinicianId)) {
+                JOptionPane.showMessageDialog(this, "Clinician deleted successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error deleting clinician!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
     
     private void refreshTable() {

@@ -58,6 +58,14 @@ public class PrescriptionPanel extends JPanel {
         addBtn.addActionListener(e -> addPrescription());
         buttonPanel.add(addBtn);
         
+        JButton editBtn = new JButton("Edit Status");
+        editBtn.addActionListener(e -> editPrescription());
+        buttonPanel.add(editBtn);
+        
+        JButton deleteBtn = new JButton("Delete Prescription");
+        deleteBtn.addActionListener(e -> deletePrescription());
+        buttonPanel.add(deleteBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
@@ -112,6 +120,62 @@ public class PrescriptionPanel extends JPanel {
                 rx.getPrescriptionDate()
             };
             tableModel.addRow(row);
+        }
+    }
+    
+    private void editPrescription() {
+        int selectedRow = prescriptionTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a prescription to edit!");
+            return;
+        }
+        
+        String prescriptionId = (String) tableModel.getValueAt(selectedRow, 0);
+        Prescription prescription = controller.getPrescriptionById(prescriptionId);
+        
+        String[] options = {"Issued", "Collected", "Pending"};
+        String newStatus = (String) JOptionPane.showInputDialog(this, 
+            "Update prescription status:", 
+            "Edit Prescription", 
+            JOptionPane.QUESTION_MESSAGE, 
+            null, 
+            options, 
+            prescription.getStatus());
+        
+        if (newStatus != null) {
+            prescription.setStatus(newStatus);
+            if (newStatus.equals("Collected") && prescription.getCollectionDate() == null) {
+                prescription.setCollectionDate(java.time.LocalDate.now());
+            }
+            if (controller.updatePrescription(prescription)) {
+                JOptionPane.showMessageDialog(this, "Prescription status updated successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error updating prescription!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
+    private void deletePrescription() {
+        int selectedRow = prescriptionTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a prescription to delete!");
+            return;
+        }
+        
+        int confirm = JOptionPane.showConfirmDialog(this, 
+            "Are you sure you want to delete this prescription?", 
+            "Confirm Delete", 
+            JOptionPane.YES_NO_OPTION);
+        
+        if (confirm == JOptionPane.YES_OPTION) {
+            String prescriptionId = (String) tableModel.getValueAt(selectedRow, 0);
+            if (controller.deletePrescription(prescriptionId)) {
+                JOptionPane.showMessageDialog(this, "Prescription deleted successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error deleting prescription!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 }

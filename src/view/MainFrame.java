@@ -133,21 +133,22 @@ public class MainFrame extends JFrame {
      * Create home panel
      */
     private JPanel createHomePanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(new Color(240, 248, 255));
+        JPanel panel = new JPanel(new BorderLayout(0, 20));
+        panel.setBackground(new Color(245, 250, 255));
         
         // Title panel
         JPanel titlePanel = new JPanel();
-        titlePanel.setBackground(new Color(70, 130, 180));
+        titlePanel.setBackground(new Color(41, 128, 185));
+        titlePanel.setBorder(BorderFactory.createEmptyBorder(30, 20, 30, 20));
         JLabel titleLabel = new JLabel("NHS Healthcare Management System");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 32));
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 36));
         titleLabel.setForeground(Color.WHITE);
         titlePanel.add(titleLabel);
         
         // Center panel with buttons
-        JPanel centerPanel = new JPanel(new GridLayout(3, 2, 20, 20));
-        centerPanel.setBackground(new Color(240, 248, 255));
-        centerPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
+        JPanel centerPanel = new JPanel(new GridLayout(3, 2, 25, 25));
+        centerPanel.setBackground(new Color(245, 250, 255));
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(60, 120, 60, 120));
         
         // Create navigation buttons
         JButton patientsBtn = createHomeButton("Patients", "Manage patient records");
@@ -177,10 +178,11 @@ public class MainFrame extends JFrame {
         
         // Footer panel
         JPanel footerPanel = new JPanel();
-        footerPanel.setBackground(new Color(240, 248, 255));
+        footerPanel.setBackground(new Color(245, 250, 255));
+        footerPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 15, 10));
         JLabel footerLabel = new JLabel("MVC Architecture | Singleton Pattern for Referrals | Three-Tier Design");
-        footerLabel.setFont(new Font("Arial", Font.ITALIC, 12));
-        footerLabel.setForeground(Color.GRAY);
+        footerLabel.setFont(new Font("Segoe UI", Font.ITALIC, 13));
+        footerLabel.setForeground(new Color(100, 100, 100));
         footerPanel.add(footerLabel);
         
         panel.add(titlePanel, BorderLayout.NORTH);
@@ -194,24 +196,26 @@ public class MainFrame extends JFrame {
      * Create styled home button
      */
     private JButton createHomeButton(String title, String description) {
-        JButton button = new JButton("<html><center><b>" + title + "</b><br><small>" + description + "</small></center></html>");
-        button.setFont(new Font("Arial", Font.PLAIN, 16));
-        button.setBackground(new Color(70, 130, 180));
+        JButton button = new JButton("<html><center><div style='margin:10px'><b style='font-size:18px'>" + 
+                                     title + "</b><br><br><span style='font-size:12px'>" + 
+                                     description + "</span></div></center></html>");
+        button.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        button.setBackground(new Color(52, 152, 219));
         button.setForeground(Color.WHITE);
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(100, 149, 237), 2),
-            BorderFactory.createEmptyBorder(20, 20, 20, 20)
+            BorderFactory.createLineBorder(new Color(41, 128, 185), 3),
+            BorderFactory.createEmptyBorder(25, 25, 25, 25)
         ));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         // Hover effect
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(100, 149, 237));
+                button.setBackground(new Color(41, 128, 185));
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                button.setBackground(new Color(70, 130, 180));
+                button.setBackground(new Color(52, 152, 219));
             }
         });
         

@@ -58,6 +58,14 @@ public class AppointmentPanel extends JPanel {
         addBtn.addActionListener(e -> addAppointment());
         buttonPanel.add(addBtn);
         
+        JButton editBtn = new JButton("Edit Appointment");
+        editBtn.addActionListener(e -> editAppointment());
+        buttonPanel.add(editBtn);
+        
+        JButton deleteBtn = new JButton("Delete Appointment");
+        deleteBtn.addActionListener(e -> deleteAppointment());
+        buttonPanel.add(deleteBtn);
+        
         JButton refreshBtn = new JButton("Refresh");
         refreshBtn.addActionListener(e -> refreshTable());
         buttonPanel.add(refreshBtn);
@@ -112,6 +120,61 @@ public class AppointmentPanel extends JPanel {
                 apt.getDurationMinutes() + " min"
             };
             tableModel.addRow(row);
+        }
+    }
+    
+    private void editAppointment() {
+        int selectedRow = appointmentTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an appointment to edit!");
+            return;
+        }
+        
+        String appointmentId = (String) tableModel.getValueAt(selectedRow, 0);
+        Appointment appointment = controller.getAppointmentById(appointmentId);
+        
+        // For simplicity, just allow status update
+        String[] options = {"Scheduled", "Completed", "Cancelled", "No-Show"};
+        String newStatus = (String) JOptionPane.showInputDialog(this, 
+            "Update appointment status:", 
+            "Edit Appointment", 
+            JOptionPane.QUESTION_MESSAGE, 
+            null, 
+            options, 
+            appointment.getStatus());
+        
+        if (newStatus != null) {
+            appointment.setStatus(newStatus);
+            appointment.setLastModified(java.time.LocalDate.now());
+            if (controller.updateAppointment(appointment)) {
+                JOptionPane.showMessageDialog(this, "Appointment updated successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error updating appointment!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
+    private void deleteAppointment() {
+        int selectedRow = appointmentTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an appointment to delete!");
+            return;
+        }
+        
+        int confirm = JOptionPane.showConfirmDialog(this, 
+            "Are you sure you want to delete this appointment?", 
+            "Confirm Delete", 
+            JOptionPane.YES_NO_OPTION);
+        
+        if (confirm == JOptionPane.YES_OPTION) {
+            String appointmentId = (String) tableModel.getValueAt(selectedRow, 0);
+            if (controller.deleteAppointment(appointmentId)) {
+                JOptionPane.showMessageDialog(this, "Appointment deleted successfully!");
+                refreshTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Error deleting appointment!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 }
