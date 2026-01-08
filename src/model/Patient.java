@@ -3,17 +3,14 @@ package model;
 import java.time.LocalDate;
 
 /**
- * Patient model class representing patient demographic and registration information
+ * Patient model class representing patient demographic and registration
+ * information
  */
-public class Patient {
+public class Patient extends User {
     private String patientId;
-    private String firstName;
-    private String lastName;
     private LocalDate dateOfBirth;
     private String nhsNumber;
     private String gender;
-    private String phoneNumber;
-    private String email;
     private String address;
     private String postcode;
     private String emergencyContactName;
@@ -23,17 +20,14 @@ public class Patient {
 
     // Constructor
     public Patient(String patientId, String firstName, String lastName, LocalDate dateOfBirth,
-                   String nhsNumber, String gender, String phoneNumber, String email,
-                   String address, String postcode, String emergencyContactName,
-                   String emergencyContactPhone, LocalDate registrationDate, String gpSurgeryId) {
+            String nhsNumber, String gender, String phoneNumber, String email,
+            String address, String postcode, String emergencyContactName,
+            String emergencyContactPhone, LocalDate registrationDate, String gpSurgeryId) {
+        super(firstName, lastName, email, phoneNumber);
         this.patientId = patientId;
-        this.firstName = firstName;
-        this.lastName = lastName;
         this.dateOfBirth = dateOfBirth;
         this.nhsNumber = nhsNumber;
         this.gender = gender;
-        this.phoneNumber = phoneNumber;
-        this.email = email;
         this.address = address;
         this.postcode = postcode;
         this.emergencyContactName = emergencyContactName;
@@ -44,6 +38,7 @@ public class Patient {
 
     // Default constructor
     public Patient() {
+        super();
     }
 
     // Getters and Setters
@@ -53,22 +48,6 @@ public class Patient {
 
     public void setPatientId(String patientId) {
         this.patientId = patientId;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
     }
 
     public LocalDate getDateOfBirth() {
@@ -93,22 +72,6 @@ public class Patient {
 
     public void setGender(String gender) {
         this.gender = gender;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getAddress() {
@@ -157,10 +120,6 @@ public class Patient {
 
     public void setGpSurgeryId(String gpSurgeryId) {
         this.gpSurgeryId = gpSurgeryId;
-    }
-
-    public String getFullName() {
-        return firstName + " " + lastName;
     }
 
     @Override

@@ -1,0 +1,33 @@
+========================================
+        NHS PRESCRIPTION
+========================================
+
+Prescription ID: RX011
+Date Issued: 2026-01-07
+
+PATIENT INFORMATION:
+Name: TestFirstName TestLastName
+NHS Number: 1234567890
+Date of Birth: 1990-01-01
+Address: 123 Test St, TE1 1ST
+
+PRESCRIBER INFORMATION:
+Name: GP Dr. David Thompson
+GMC Number: 7654321
+Contact: 07111222333
+
+MEDICATION DETAILS:
+Medication: TestMeds
+Dosage: 500mg
+Frequency: Twice daily
+Duration: 7 days
+Quantity: 14 tablets
+
+INSTRUCTIONS:
+Take with food
+
+PHARMACY:
+Test Pharmacy
+
+Status: Issued
+========================================

@@ -1,0 +1,638 @@
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R001
+
+PATIENT DETAILS:
+Patient ID: P005
+
+REFERRAL INFORMATION:
+Referring Clinician: C001
+Referred To: C005
+Urgency Level: Routine
+Referral Date: 2025-09-10
+
+CLINICAL SUMMARY:
+35-year-old male with Grade 2/6 systolic murmur detected during routine examination. No symptoms of chest pain or breathlessness.
+
+REASON FOR REFERRAL:
+Heart murmur investigation
+
+REQUESTED INVESTIGATIONS:
+Echocardiogram|ECG
+
+STATUS: Completed
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R002
+
+PATIENT DETAILS:
+Patient ID: P001
+
+REFERRAL INFORMATION:
+Referring Clinician: C001
+Referred To: C006
+Urgency Level: Urgent
+Referral Date: 2025-09-20
+
+CLINICAL SUMMARY:
+40-year-old male with 3-month history of severe morning headaches. No focal neurological signs but concerned about intracranial pressure.
+
+REASON FOR REFERRAL:
+Persistent headaches
+
+REQUESTED INVESTIGATIONS:
+MRI Brain|Neurological assessment
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R003
+
+PATIENT DETAILS:
+Patient ID: P003
+
+REFERRAL INFORMATION:
+Referring Clinician: C003
+Referred To: C012
+Urgency Level: Routine
+Referral Date: 2025-09-18
+
+CLINICAL SUMMARY:
+48-year-old male with 6-month history of epigastric pain and weight loss. Normal blood tests but symptoms persisting.
+
+REASON FOR REFERRAL:
+Chronic abdominal pain
+
+REQUESTED INVESTIGATIONS:
+Upper GI Endoscopy|CT Abdomen
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R004
+
+PATIENT DETAILS:
+Patient ID: P009
+
+REFERRAL INFORMATION:
+Referring Clinician: C004
+Referred To: C007
+Urgency Level: Routine
+Referral Date: 2025-09-11
+
+CLINICAL SUMMARY:
+44-year-old male with 2-year history of right knee pain affecting mobility. X-ray shows mild degenerative changes.
+
+REASON FOR REFERRAL:
+Chronic knee pain
+
+REQUESTED INVESTIGATIONS:
+MRI Knee|Orthopaedic assessment
+
+STATUS: In Progress
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R005
+
+PATIENT DETAILS:
+Patient ID: P007
+
+REFERRAL INFORMATION:
+Referring Clinician: C002
+Referred To: C008
+Urgency Level: Non-urgent
+Referral Date: 2025-09-15
+
+CLINICAL SUMMARY:
+33-year-old male with changing mole on back. No family history of melanoma but lesion has irregular borders.
+
+REASON FOR REFERRAL:
+Suspicious skin lesion
+
+REQUESTED INVESTIGATIONS:
+Dermatoscopy|Possible biopsy
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R006
+
+PATIENT DETAILS:
+Patient ID: P004
+
+REFERRAL INFORMATION:
+Referring Clinician: C002
+Referred To: C005
+Urgency Level: Urgent
+Referral Date: 2025-09-22
+
+CLINICAL SUMMARY:
+37-year-old female with recent onset chest pain and family history of cardiac disease. ECG shows minor T-wave changes.
+
+REASON FOR REFERRAL:
+Chest pain episodes
+
+REQUESTED INVESTIGATIONS:
+Exercise Stress Test|Cardiac enzymes
+
+STATUS: New
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R007
+
+PATIENT DETAILS:
+Patient ID: P008
+
+REFERRAL INFORMATION:
+Referring Clinician: C010
+Referred To: C008
+Urgency Level: Routine
+Referral Date: 2025-09-20
+
+CLINICAL SUMMARY:
+42-year-old female with severe atopic eczema not responding to standard treatments. Affects quality of life significantly.
+
+REASON FOR REFERRAL:
+Chronic eczema
+
+REQUESTED INVESTIGATIONS:
+Patch testing|Specialist dermatology review
+
+STATUS: New
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R008
+
+PATIENT DETAILS:
+Patient ID: P002
+
+REFERRAL INFORMATION:
+Referring Clinician: C009
+Referred To: C011
+Urgency Level: Non-urgent
+Referral Date: 2025-09-14
+
+CLINICAL SUMMARY:
+35-year-old female requiring follow-up after adverse reaction to vaccination. Mild allergic response managed successfully.
+
+REASON FOR REFERRAL:
+Post-vaccination care
+
+REQUESTED INVESTIGATIONS:
+Allergy assessment|Immunization review
+
+STATUS: Completed
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R009
+
+PATIENT DETAILS:
+Patient ID: P010
+
+REFERRAL INFORMATION:
+Referring Clinician: C002
+Referred To: C005
+Urgency Level: Routine
+Referral Date: 2025-09-13
+
+CLINICAL SUMMARY:
+38-year-old female with Type 2 diabetes requiring annual cardiovascular risk assessment. HbA1c slightly elevated.
+
+REASON FOR REFERRAL:
+Diabetes complications screening
+
+REQUESTED INVESTIGATIONS:
+Diabetic retinal screening|Cardiovascular assessment
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R010
+
+PATIENT DETAILS:
+Patient ID: P006
+
+REFERRAL INFORMATION:
+Referring Clinician: C004
+Referred To: C006
+Urgency Level: Urgent
+Referral Date: 2025-09-12
+
+CLINICAL SUMMARY:
+47-year-old female reporting significant memory issues and confusion. Family concerned about early onset dementia.
+
+REASON FOR REFERRAL:
+Memory problems
+
+REQUESTED INVESTIGATIONS:
+Cognitive assessment|MRI Brain
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:47
+Referral ID: R011
+
+PATIENT DETAILS:
+Patient ID: P011
+
+REFERRAL INFORMATION:
+Referring Clinician: C001
+Referred To: C002
+Urgency Level: Urgent
+Referral Date: 2026-01-07
+
+CLINICAL SUMMARY:
+Test Clinical Summary
+
+REASON FOR REFERRAL:
+Test Reason
+
+REQUESTED INVESTIGATIONS:
+Test Investigations
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R001
+
+PATIENT DETAILS:
+Patient ID: P005
+
+REFERRAL INFORMATION:
+Referring Clinician: C001
+Referred To: C005
+Urgency Level: Routine
+Referral Date: 2025-09-10
+
+CLINICAL SUMMARY:
+35-year-old male with Grade 2/6 systolic murmur detected during routine examination. No symptoms of chest pain or breathlessness.
+
+REASON FOR REFERRAL:
+Heart murmur investigation
+
+REQUESTED INVESTIGATIONS:
+Echocardiogram|ECG
+
+STATUS: Completed
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R002
+
+PATIENT DETAILS:
+Patient ID: P001
+
+REFERRAL INFORMATION:
+Referring Clinician: C001
+Referred To: C006
+Urgency Level: Urgent
+Referral Date: 2025-09-20
+
+CLINICAL SUMMARY:
+40-year-old male with 3-month history of severe morning headaches. No focal neurological signs but concerned about intracranial pressure.
+
+REASON FOR REFERRAL:
+Persistent headaches
+
+REQUESTED INVESTIGATIONS:
+MRI Brain|Neurological assessment
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R003
+
+PATIENT DETAILS:
+Patient ID: P003
+
+REFERRAL INFORMATION:
+Referring Clinician: C003
+Referred To: C012
+Urgency Level: Routine
+Referral Date: 2025-09-18
+
+CLINICAL SUMMARY:
+48-year-old male with 6-month history of epigastric pain and weight loss. Normal blood tests but symptoms persisting.
+
+REASON FOR REFERRAL:
+Chronic abdominal pain
+
+REQUESTED INVESTIGATIONS:
+Upper GI Endoscopy|CT Abdomen
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R004
+
+PATIENT DETAILS:
+Patient ID: P009
+
+REFERRAL INFORMATION:
+Referring Clinician: C004
+Referred To: C007
+Urgency Level: Routine
+Referral Date: 2025-09-11
+
+CLINICAL SUMMARY:
+44-year-old male with 2-year history of right knee pain affecting mobility. X-ray shows mild degenerative changes.
+
+REASON FOR REFERRAL:
+Chronic knee pain
+
+REQUESTED INVESTIGATIONS:
+MRI Knee|Orthopaedic assessment
+
+STATUS: In Progress
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R005
+
+PATIENT DETAILS:
+Patient ID: P007
+
+REFERRAL INFORMATION:
+Referring Clinician: C002
+Referred To: C008
+Urgency Level: Non-urgent
+Referral Date: 2025-09-15
+
+CLINICAL SUMMARY:
+33-year-old male with changing mole on back. No family history of melanoma but lesion has irregular borders.
+
+REASON FOR REFERRAL:
+Suspicious skin lesion
+
+REQUESTED INVESTIGATIONS:
+Dermatoscopy|Possible biopsy
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R006
+
+PATIENT DETAILS:
+Patient ID: P004
+
+REFERRAL INFORMATION:
+Referring Clinician: C002
+Referred To: C005
+Urgency Level: Urgent
+Referral Date: 2025-09-22
+
+CLINICAL SUMMARY:
+37-year-old female with recent onset chest pain and family history of cardiac disease. ECG shows minor T-wave changes.
+
+REASON FOR REFERRAL:
+Chest pain episodes
+
+REQUESTED INVESTIGATIONS:
+Exercise Stress Test|Cardiac enzymes
+
+STATUS: New
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R007
+
+PATIENT DETAILS:
+Patient ID: P008
+
+REFERRAL INFORMATION:
+Referring Clinician: C010
+Referred To: C008
+Urgency Level: Routine
+Referral Date: 2025-09-20
+
+CLINICAL SUMMARY:
+42-year-old female with severe atopic eczema not responding to standard treatments. Affects quality of life significantly.
+
+REASON FOR REFERRAL:
+Chronic eczema
+
+REQUESTED INVESTIGATIONS:
+Patch testing|Specialist dermatology review
+
+STATUS: New
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R008
+
+PATIENT DETAILS:
+Patient ID: P002
+
+REFERRAL INFORMATION:
+Referring Clinician: C009
+Referred To: C011
+Urgency Level: Non-urgent
+Referral Date: 2025-09-14
+
+CLINICAL SUMMARY:
+35-year-old female requiring follow-up after adverse reaction to vaccination. Mild allergic response managed successfully.
+
+REASON FOR REFERRAL:
+Post-vaccination care
+
+REQUESTED INVESTIGATIONS:
+Allergy assessment|Immunization review
+
+STATUS: Completed
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R009
+
+PATIENT DETAILS:
+Patient ID: P010
+
+REFERRAL INFORMATION:
+Referring Clinician: C002
+Referred To: C005
+Urgency Level: Routine
+Referral Date: 2025-09-13
+
+CLINICAL SUMMARY:
+38-year-old female with Type 2 diabetes requiring annual cardiovascular risk assessment. HbA1c slightly elevated.
+
+REASON FOR REFERRAL:
+Diabetes complications screening
+
+REQUESTED INVESTIGATIONS:
+Diabetic retinal screening|Cardiovascular assessment
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R010
+
+PATIENT DETAILS:
+Patient ID: P006
+
+REFERRAL INFORMATION:
+Referring Clinician: C004
+Referred To: C006
+Urgency Level: Urgent
+Referral Date: 2025-09-12
+
+CLINICAL SUMMARY:
+47-year-old female reporting significant memory issues and confusion. Family concerned about early onset dementia.
+
+REASON FOR REFERRAL:
+Memory problems
+
+REQUESTED INVESTIGATIONS:
+Cognitive assessment|MRI Brain
+
+STATUS: Pending
+=========================================
+
+
+=========================================
+NHS REFERRAL EMAIL
+=========================================
+
+Date: 07/01/2026 19:49
+Referral ID: R011
+
+PATIENT DETAILS:
+Patient ID: P011
+
+REFERRAL INFORMATION:
+Referring Clinician: C001
+Referred To: C002
+Urgency Level: Urgent
+Referral Date: 2026-01-07
+
+CLINICAL SUMMARY:
+Test Clinical Summary
+
+REASON FOR REFERRAL:
+Test Reason
+
+REQUESTED INVESTIGATIONS:
+Test Investigations
+
+STATUS: Pending
+=========================================
+
+

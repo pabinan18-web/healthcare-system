@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch NHS System",
+            "request": "launch",
+            "mainClass": "view.MainFrame",
+            "projectName": "java-swing"
+        },
+        {
+            "type": "java",
+            "name": "Run Test Driver",
+            "request": "launch",
+            "mainClass": "test.TestDriver",
+            "projectName": "java-swing"
+        }
+    ]
+}

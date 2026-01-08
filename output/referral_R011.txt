@@ -1,0 +1,39 @@
+========================================
+       NHS REFERRAL LETTER
+========================================
+
+Referral ID: R011
+Date: 07/01/2026
+Urgency: Urgent
+
+FROM:
+GP Dr. David Thompson
+General Practice
+Email: d.thompson@birminghamgp.nhs.uk
+Phone: 07111222333
+
+TO:
+GP Dr. Helen Roberts
+General Practice
+
+PATIENT DETAILS:
+Name: TestFirstName TestLastName
+NHS Number: 1234567890
+Date of Birth: 01/01/1990
+Contact: 07700900000
+Email: test@example.com
+
+REASON FOR REFERRAL:
+Test Reason
+
+CLINICAL SUMMARY:
+Test Clinical Summary
+
+REQUESTED INVESTIGATIONS:
+Test Investigations
+
+ADDITIONAL NOTES:
+Test Notes
+
+Status: Pending
+========================================

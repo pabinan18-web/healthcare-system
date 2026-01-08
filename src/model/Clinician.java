@@ -5,15 +5,11 @@ import java.time.LocalDate;
 /**
  * Clinician model class representing doctors, nurses, and medical specialists
  */
-public class Clinician {
+public class Clinician extends User {
     private String clinicianId;
-    private String firstName;
-    private String lastName;
     private String title;
     private String speciality;
     private String gmcNumber;
-    private String phoneNumber;
-    private String email;
     private String workplaceId;
     private String workplaceType;
     private String employmentStatus;
@@ -21,17 +17,14 @@ public class Clinician {
 
     // Constructor
     public Clinician(String clinicianId, String firstName, String lastName, String title,
-                     String speciality, String gmcNumber, String phoneNumber, String email,
-                     String workplaceId, String workplaceType, String employmentStatus,
-                     LocalDate startDate) {
+            String speciality, String gmcNumber, String phoneNumber, String email,
+            String workplaceId, String workplaceType, String employmentStatus,
+            LocalDate startDate) {
+        super(firstName, lastName, email, phoneNumber);
         this.clinicianId = clinicianId;
-        this.firstName = firstName;
-        this.lastName = lastName;
         this.title = title;
         this.speciality = speciality;
         this.gmcNumber = gmcNumber;
-        this.phoneNumber = phoneNumber;
-        this.email = email;
         this.workplaceId = workplaceId;
         this.workplaceType = workplaceType;
         this.employmentStatus = employmentStatus;
@@ -40,6 +33,7 @@ public class Clinician {
 
     // Default constructor
     public Clinician() {
+        super();
     }
 
     // Getters and Setters
@@ -49,22 +43,6 @@ public class Clinician {
 
     public void setClinicianId(String clinicianId) {
         this.clinicianId = clinicianId;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
     }
 
     public String getTitle() {
@@ -89,22 +67,6 @@ public class Clinician {
 
     public void setGmcNumber(String gmcNumber) {
         this.gmcNumber = gmcNumber;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getWorkplaceId() {
@@ -140,7 +102,7 @@ public class Clinician {
     }
 
     public String getFullName() {
-        return title + " " + firstName + " " + lastName;
+        return title + " " + super.getFullName();
     }
 
     @Override

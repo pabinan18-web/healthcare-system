@@ -5,33 +5,26 @@ import java.time.LocalDate;
 /**
  * Staff model class representing non-clinical staff members
  */
-public class Staff {
+public class Staff extends User {
     private String staffId;
-    private String firstName;
-    private String lastName;
     private String role;
     private String department;
     private String facilityId;
-    private String phoneNumber;
-    private String email;
     private String employmentStatus;
     private LocalDate startDate;
     private String lineManager;
     private String accessLevel;
 
     // Constructor
-    public Staff(String staffId, String firstName, String lastName, String role, 
-                String department, String facilityId, String phoneNumber, String email,
-                String employmentStatus, LocalDate startDate, String lineManager, 
-                String accessLevel) {
+    public Staff(String staffId, String firstName, String lastName, String role,
+            String department, String facilityId, String phoneNumber, String email,
+            String employmentStatus, LocalDate startDate, String lineManager,
+            String accessLevel) {
+        super(firstName, lastName, email, phoneNumber);
         this.staffId = staffId;
-        this.firstName = firstName;
-        this.lastName = lastName;
         this.role = role;
         this.department = department;
         this.facilityId = facilityId;
-        this.phoneNumber = phoneNumber;
-        this.email = email;
         this.employmentStatus = employmentStatus;
         this.startDate = startDate;
         this.lineManager = lineManager;
@@ -40,6 +33,7 @@ public class Staff {
 
     // Default constructor
     public Staff() {
+        super();
     }
 
     // Getters and Setters
@@ -49,22 +43,6 @@ public class Staff {
 
     public void setStaffId(String staffId) {
         this.staffId = staffId;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
     }
 
     public String getRole() {
@@ -89,22 +67,6 @@ public class Staff {
 
     public void setFacilityId(String facilityId) {
         this.facilityId = facilityId;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getEmploymentStatus() {
@@ -137,10 +99,6 @@ public class Staff {
 
     public void setAccessLevel(String accessLevel) {
         this.accessLevel = accessLevel;
-    }
-
-    public String getFullName() {
-        return firstName + " " + lastName;
     }
 
     @Override
